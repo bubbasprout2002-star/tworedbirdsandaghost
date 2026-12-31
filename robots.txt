@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bubbasprout2002-star.github.io/tworedbirdsandaghost/sitemap.xml
