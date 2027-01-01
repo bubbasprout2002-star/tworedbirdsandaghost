@@ -268,41 +268,86 @@
       </div>
     </section>
 
-    <!-- Interactive Ghost Energy Power Rankings -->
+    <!-- Official Ghost Energy Power Rankings & Fan Poll -->
     <section class="section" id="ghost">
-      <div class="container ghost-layout">
-        <div class="ghost-sidebar">
-          <span class="eyebrow">Fan Poll · Interactive</span>
-          <h2 class="section-heading">Ghost Energy Power Board</h2>
-          <p class="section-lead">
-            The show's most heated debate, handed over to the listeners. Upvote your top cans, bury the worst flavors, or nominate your favorite to climb the board.
-          </p>
-
-          <div class="sponsor-callout">
-            <strong>Official Unofficial Disclaimer</strong>
-            We are <em>not</em> affiliated with or sponsored by Ghost Energy — we just genuinely love the product. (Seriously though, we'd welcome a sponsorship.)
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <span class="eyebrow">Official Segment · Updated Top 10s</span>
+            <h2 class="section-heading">Ghost Energy Power Rankings</h2>
+            <p class="section-lead">
+              Straight from the booth: <strong>Nic's</strong> and <strong>David's</strong> official Top 10 Ghost Energy leaderboards. Tap either graphic to zoom in full size, or switch to the Fan Poll below to cast your own votes.
+            </p>
           </div>
-
-          <form class="add-flavor-form" id="add-flavor-form">
-            <label for="new-flavor-input">Suggest a flavor for the board</label>
-            <div class="add-flavor-row">
-              <input type="text" id="new-flavor-input" placeholder="e.g. Cherry Limeade" maxlength="40" required />
-              <button type="submit" class="btn btn--volt btn--sm" id="add-flavor-btn">Add Can</button>
-            </div>
-          </form>
         </div>
 
-        <div>
-          <div class="rankings-board">
-            <div class="rankings-header">
-              <span>Listener Community Board · Votes saved locally</span>
-              <button type="button" class="reset-btn" id="reset-rankings-btn">Reset Board</button>
+        <div class="official-posters-grid">
+          <figure class="ranking-poster-card reveal">
+            <button type="button" class="ranking-poster-btn" data-lightbox-src="assets/nic-power-rankings.jpg" data-lightbox-alt="Nic's Top 10 Ghost Energy Power Rankings graphic" id="nic-ranking-poster-btn" aria-label="Enlarge Nic's Top 10 Ghost Energy Power Rankings graphic">
+              <img src="assets/nic-power-rankings.jpg" alt="Nic's Top 10 Ghost Energy Power Rankings: 1. Welch's Grape Cran, 2. Strawbango, 3. Welch's Grape, 4. Cherry Limeade, 5. Tropical Mango, 6. 7UP, 7. Strawberry Watermelon 8.4 oz Mini Can, 8. Sour Pink Lemonade, 9. Blue Raspberry, 10. Electric Limeade" width="1024" height="579" loading="lazy" />
+              <span class="poster-zoom-hint" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                Tap to Expand
+              </span>
+            </button>
+            <figcaption class="ranking-poster-caption">
+              <span class="poster-cap-title">Nic's Official Top 10</span>
+              <span class="poster-cap-meta">#1 Welch's Grape Cran · Re-entry: Electric Limeade</span>
+            </figcaption>
+          </figure>
+
+          <figure class="ranking-poster-card reveal">
+            <button type="button" class="ranking-poster-btn" data-lightbox-src="assets/david-power-rankings.jpg" data-lightbox-alt="David's Top 10 Ghost Energy Power Rankings graphic" id="david-ranking-poster-btn" aria-label="Enlarge David's Top 10 Ghost Energy Power Rankings graphic">
+              <img src="assets/david-power-rankings.jpg" alt="David's Top 10 Ghost Energy Power Rankings: 1. Welch's Grape Cran, 2. Strawbango, 3. Sour Pink Lemonade, 4. Welch's Grape, 5. Electric Limeade, 6. Cherry Limeade, 7. Peaches, 8. 7UP, 9. Raspberry Cream, 10. Strawberry Watermelon 8.4 oz Can" width="1024" height="575" loading="lazy" />
+              <span class="poster-zoom-hint" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                Tap to Expand
+              </span>
+            </button>
+            <figcaption class="ranking-poster-caption">
+              <span class="poster-cap-title">David's Official Top 10</span>
+              <span class="poster-cap-meta">#1 Welch's Grape Cran · New: Raspberry Cream</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="ghost-layout ghost-layout--boards">
+          <div class="ghost-sidebar">
+            <div class="sponsor-callout sponsor-callout--top">
+              <strong>Official Unofficial Disclaimer</strong>
+              We are <em>not</em> affiliated with or sponsored by Ghost Energy — we just genuinely love the product. (Seriously though, we'd welcome a sponsorship.)
             </div>
-            <ol class="ranking-list" id="ranking-list">
-              <!-- Populated by app.js -->
-            </ol>
+
+            <form class="add-flavor-form" id="add-flavor-form">
+              <label for="new-flavor-input">Suggest a flavor for the Fan Poll</label>
+              <div class="add-flavor-row">
+                <input type="text" id="new-flavor-input" placeholder="e.g. Orange Cream" maxlength="40" required />
+                <button type="submit" class="btn btn--volt btn--sm" id="add-flavor-btn">Add Can</button>
+              </div>
+            </form>
           </div>
-          <p class="board-footnote">* Fan starter board inspired by the podcast's recurring Ghost Power Rankings segment. Cast your votes and email your official list to the mailbag!</p>
+
+          <div>
+            <div class="rankings-board">
+              <div class="board-tabs" role="tablist" aria-label="Choose Ghost Energy leaderboard">
+                <button type="button" class="board-tab active" data-board="nic" role="tab" aria-selected="true" id="board-tab-nic">Nic's Top 10</button>
+                <button type="button" class="board-tab" data-board="david" role="tab" aria-selected="false" id="board-tab-david">David's Top 10</button>
+                <button type="button" class="board-tab" data-board="fan" role="tab" aria-selected="false" id="board-tab-fan">Listener Fan Poll</button>
+              </div>
+
+              <div class="rankings-header">
+                <span id="board-subtitle">Official Power Rankings · Nic's Board</span>
+                <button type="button" class="reset-btn" id="reset-rankings-btn" hidden>Reset Board</button>
+              </div>
+
+              <ol class="ranking-list" id="ranking-list">
+                <!-- Populated by app.js -->
+              </ol>
+
+              <div class="board-dropout" id="board-dropout" hidden></div>
+            </div>
+            <p class="board-footnote" id="board-footnote">Official rankings synced directly with the podcast graphics above. Switch to <strong>Listener Fan Poll</strong> to vote on your favorites!</p>
+          </div>
         </div>
       </div>
     </section>
@@ -518,6 +563,14 @@
         <a href="https://tunein.com/radio/Two-Redbirds-and-a-Ghost-p4856420/" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">TuneIn ↗</a>
       </div>
     </div>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div class="lightbox-backdrop" id="image-lightbox" role="dialog" aria-modal="true" aria-label="Expanded ranking graphic" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightbox-close-btn" aria-label="Close expanded image">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <img id="lightbox-img" src="" alt="" />
   </div>
 
   <!-- Toast -->

@@ -299,14 +299,59 @@
     }
   ];
 
-  // Interactive Ghost Energy Fan Starter Board
-  const STORAGE_KEY = 'trbaag_ghost_board_v1';
+  // Official Ghost Energy Power Rankings (synced from show graphics)
+  const OFFICIAL_RANKINGS = {
+    nic: {
+      subtitle: "Official Power Rankings · Nic's Top 10",
+      footnote: "Synced from Nic's Top 10 graphic above. Switch to David's Top 10 or Listener Fan Poll to compare and vote!",
+      dropout: null,
+      items: [
+        { rank: 1, name: "Welch's Grape Cran", note: 'Holding down the top spot', move: 'same', moveLabel: '— No Change' },
+        { rank: 2, name: 'Strawbango', note: 'Locked in at runner-up', move: 'same', moveLabel: '— No Change' },
+        { rank: 3, name: "Welch's Grape", note: 'Big surge into the Top 3', move: 'up', moveLabel: '▲ Up 3' },
+        { rank: 4, name: 'Cherry Limeade', note: 'Steady contender', move: 'same', moveLabel: '— No Change' },
+        { rank: 5, name: 'Tropical Mango', note: 'Still alive in Top 5 for Nic', move: 'down', moveLabel: '▼ Down 2' },
+        { rank: 6, name: '7UP', note: 'Slipped one spot this week', move: 'down', moveLabel: '▼ Down 1' },
+        { rank: 7, name: 'Strawberry Watermelon (8.4 oz Mini Can)', note: 'Mini can on the rise', move: 'up', moveLabel: '▲ Up 1' },
+        { rank: 8, name: 'Sour Pink Lemonade', note: 'Climbing two spots', move: 'up', moveLabel: '▲ Up 2' },
+        { rank: 9, name: 'Blue Raspberry', note: 'Takes a two-spot dip', move: 'down', moveLabel: '▼ Down 2' },
+        { rank: 10, name: 'Electric Limeade', note: 'Back inside the Top 10', move: 'reentry', moveLabel: '★ Re-Entry' }
+      ]
+    },
+    david: {
+      subtitle: "Official Power Rankings · David's Top 10",
+      footnote: "Synced from David's Top 10 graphic above. Switch to Nic's Top 10 or Listener Fan Poll to compare and vote!",
+      dropout: 'Tropical Mango',
+      items: [
+        { rank: 1, name: "Welch's Grape Cran", note: 'Unanimous #1 across both hosts', move: 'same', moveLabel: '— No Change' },
+        { rank: 2, name: 'Strawbango', note: 'Unanimous #2 across both hosts', move: 'same', moveLabel: '— No Change' },
+        { rank: 3, name: 'Sour Pink Lemonade', note: 'Cracked the podium for David', move: 'up', moveLabel: '▲ +1' },
+        { rank: 4, name: "Welch's Grape", note: 'Strong upward jump', move: 'up', moveLabel: '▲ +2' },
+        { rank: 5, name: 'Electric Limeade', note: 'Drops two spots to #5', move: 'down', moveLabel: '▼ -2' },
+        { rank: 6, name: 'Cherry Limeade', note: 'Just outside the Top 5', move: 'down', moveLabel: '▼ -1' },
+        { rank: 7, name: 'Peaches', note: 'Holding steady at #7', move: 'same', moveLabel: '— No Change' },
+        { rank: 8, name: '7UP', note: 'Consistent mid-pack pick', move: 'same', moveLabel: '— No Change' },
+        { rank: 9, name: 'Raspberry Cream', note: 'Brand-new debut in the Top 10', move: 'new', moveLabel: 'NEW' },
+        { rank: 10, name: 'Strawberry Watermelon (8.4 oz Can)', note: 'Clinging to the #10 spot', move: 'down', moveLabel: '▼ -1' }
+      ]
+    }
+  };
+
+  // Interactive Ghost Energy Fan Poll (seeded with show flavors)
+  const STORAGE_KEY = 'trbaag_ghost_board_v2';
   const DEFAULT_FLAVORS = [
-    { id: 'electric-limeade', name: 'Electric Limeade', note: 'Crisp citrus hit — strong ballpark sunset energy', votes: 18 },
-    { id: 'sour-redberry', name: 'Sour Patch Kids Redberry', note: 'Cardinals-red classic on the podcast rotation', votes: 15 },
-    { id: 'swedish-fish', name: 'Swedish Fish', note: 'Sweet, nostalgic, rarely leaves the top tier', votes: 13 },
-    { id: 'orange-cream', name: 'Orange Cream', note: 'Smooth throwback popsicle vibes', votes: 11 },
-    { id: 'warheads-watermelon', name: 'Warheads Sour Watermelon', note: 'Serious pucker factor for late-night recording', votes: 8 },
+    { id: 'welchs-grape-cran', name: "Welch's Grape Cran", note: 'Unanimous #1 on both Nic & David boards', votes: 24 },
+    { id: 'strawbango', name: 'Strawbango', note: 'Unanimous #2 across the booth', votes: 20 },
+    { id: 'welchs-grape', name: "Welch's Grape", note: 'Consensus Top 4 heavy hitter', votes: 17 },
+    { id: 'sour-pink-lemonade', name: 'Sour Pink Lemonade', note: '#3 for David · #8 for Nic', votes: 15 },
+    { id: 'cherry-limeade', name: 'Cherry Limeade', note: '#4 for Nic · #6 for David', votes: 14 },
+    { id: 'electric-limeade', name: 'Electric Limeade', note: '#5 for David · Re-entry at #10 for Nic', votes: 12 },
+    { id: '7up', name: '7UP', note: '#6 for Nic · #8 for David', votes: 10 },
+    { id: 'peaches', name: 'Peaches', note: '#7 on David\'s official board', votes: 9 },
+    { id: 'raspberry-cream', name: 'Raspberry Cream', note: 'New entry at #9 on David\'s board', votes: 8 },
+    { id: 'tropical-mango', name: 'Tropical Mango', note: '#5 for Nic · Dropped out for David', votes: 7 },
+    { id: 'blue-raspberry', name: 'Blue Raspberry', note: '#9 on Nic\'s board', votes: 6 },
+    { id: 'strawberry-watermelon-mini', name: 'Strawberry Watermelon (8.4 oz Mini Can)', note: '#7 for Nic · #10 for David', votes: 5 },
     { id: 'palm-tree-bark', name: "Palm Tree Bark (David's Can)", note: 'Infamous Dec 23 episode mystery reference', votes: -6 }
   ];
 
@@ -314,6 +359,7 @@
   let activeFilter = 'all';
   let searchQuery = '';
   let showAllEpisodes = false;
+  let activeBoard = 'nic';
   let votedMap = {};
   let flavors = loadFlavors();
 
@@ -327,6 +373,10 @@
   const toggleMoreBtn = document.getElementById('toggle-more-episodes');
   const heroLatestBtn = document.getElementById('hero-latest-btn');
 
+  const boardTabs = document.querySelectorAll('.board-tab');
+  const boardSubtitle = document.getElementById('board-subtitle');
+  const boardDropout = document.getElementById('board-dropout');
+  const boardFootnote = document.getElementById('board-footnote');
   const rankingList = document.getElementById('ranking-list');
   const addFlavorForm = document.getElementById('add-flavor-form');
   const newFlavorInput = document.getElementById('new-flavor-input');
@@ -342,6 +392,11 @@
   const modalNotes = document.getElementById('modal-notes');
   const modalTopicsList = document.getElementById('modal-topics-list');
   const modalRssLink = document.getElementById('modal-rss-link');
+
+  const lightbox = document.getElementById('image-lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxCloseBtn = document.getElementById('lightbox-close-btn');
+  const posterBtns = document.querySelectorAll('[data-lightbox-src]');
 
   const toastEl = document.getElementById('toast');
   let toastTimer = null;
@@ -508,12 +563,46 @@
     if (lastFocusedEl) lastFocusedEl.focus();
   }
 
+  // Image Lightbox
+  let lastLightboxFocus = null;
+
+  function openLightbox(src, alt) {
+    lastLightboxFocus = document.activeElement;
+    lightboxImg.src = src;
+    lightboxImg.alt = alt;
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    lightboxCloseBtn.focus();
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastLightboxFocus) lastLightboxFocus.focus();
+  }
+
+  posterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      openLightbox(btn.dataset.lightboxSrc, btn.dataset.lightboxAlt || 'Expanded ranking graphic');
+    });
+  });
+
+  lightboxCloseBtn.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', e => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
   modalCloseBtn.addEventListener('click', closeModal);
   modal.addEventListener('click', e => {
     if (e.target === modal) closeModal();
   });
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+    if (e.key === 'Escape') {
+      if (lightbox.classList.contains('open')) closeLightbox();
+      else if (modal.classList.contains('open')) closeModal();
+    }
   });
 
   // Ghost Energy Power Rankings Board
@@ -549,7 +638,51 @@
     return { label: 'B-Tier', cls: '' };
   }
 
+  function setActiveBoard(boardKey) {
+    activeBoard = boardKey;
+    boardTabs.forEach(tab => {
+      const isActive = tab.dataset.board === boardKey;
+      tab.classList.toggle('active', isActive);
+      tab.setAttribute('aria-selected', String(isActive));
+    });
+    renderRankings();
+  }
+
   function renderRankings() {
+    if (activeBoard === 'nic' || activeBoard === 'david') {
+      const board = OFFICIAL_RANKINGS[activeBoard];
+      boardSubtitle.textContent = board.subtitle;
+      boardFootnote.textContent = board.footnote;
+      resetRankingsBtn.hidden = true;
+
+      if (board.dropout) {
+        boardDropout.hidden = false;
+        boardDropout.innerHTML = `<span>Dropped Out:</span><strong>${escapeHtml(board.dropout)}</strong>`;
+      } else {
+        boardDropout.hidden = true;
+      }
+
+      rankingList.innerHTML = board.items.map(item => `
+        <li class="ranking-item ranking-item--official">
+          <span class="rank-num">${item.rank}</span>
+          <div class="flavor-info">
+            <div class="flavor-name-row">
+              <span class="flavor-name">${escapeHtml(item.name)}</span>
+            </div>
+            <p class="flavor-note">${escapeHtml(item.note)}</p>
+          </div>
+          <span class="move-badge move-badge--${item.move}">${escapeHtml(item.moveLabel)}</span>
+        </li>
+      `).join('');
+      return;
+    }
+
+    // Interactive Listener Fan Poll
+    boardSubtitle.textContent = 'Listener Fan Poll · Votes saved locally';
+    boardFootnote.textContent = 'Seeded with Nic & David\'s Top 10 flavors plus listener favorites. Cast your votes or add a new can!';
+    resetRankingsBtn.hidden = false;
+    boardDropout.hidden = true;
+
     const sorted = [...flavors].sort((a, b) => b.votes - a.votes || a.name.localeCompare(b.name));
     const maxScore = Math.max(1, ...sorted.map(f => Math.max(0, f.votes)));
 
@@ -594,7 +727,6 @@
 
         const prev = votedMap[id] || 0;
         if (prev === delta) {
-          // undo vote
           target.votes -= delta;
           delete votedMap[id];
         } else {
@@ -607,21 +739,26 @@
     });
   }
 
+  boardTabs.forEach(tab => {
+    tab.addEventListener('click', () => setActiveBoard(tab.dataset.board));
+  });
+
   addFlavorForm.addEventListener('submit', e => {
     e.preventDefault();
     const raw = newFlavorInput.value.trim();
     if (!raw) return;
     const id = raw.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || `can-${Date.now()}`;
     if (flavors.some(f => f.id === id || f.name.toLowerCase() === raw.toLowerCase())) {
-      showToast('That flavor is already on the board — go upvote it!');
+      setActiveBoard('fan');
+      showToast('That flavor is already in the Fan Poll — go upvote it!');
       return;
     }
     flavors.push({ id, name: raw, note: 'Listener nomination — needs an official taste test', votes: 1 });
     votedMap[id] = 1;
     newFlavorInput.value = '';
     saveFlavors();
-    renderRankings();
-    showToast(`Added "${raw}" to the Power Board!`);
+    setActiveBoard('fan');
+    showToast(`Added "${raw}" to the Fan Poll!`);
   });
 
   resetRankingsBtn.addEventListener('click', () => {
@@ -629,7 +766,7 @@
     votedMap = {};
     saveFlavors();
     renderRankings();
-    showToast('Ghost Power Board reset to starter rankings.');
+    showToast('Fan Poll reset to starter rankings.');
   });
 
   // Mailbag Composer
